@@ -27,7 +27,7 @@ public class ProductController {
     public List<ProductResponse> getAllProducts() {
         return productService.getAllProducts()
                 .stream()
-                .map(product -> new ProductResponse(product.getId(), product.getName(), product.getDescription(), product.getPrice()))
+                .map(product -> new ProductResponse(product.getId(), product.getSkuCode(), product.getName(), product.getDescription(), product.getPrice()))
                 .toList();
     }
 

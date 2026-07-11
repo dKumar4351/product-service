@@ -18,6 +18,7 @@ public class ProductService {
 
     public ProductResponse createProduct(ProductRequest productRequest) {
         Product product = Product.builder()
+                .skuCode(productRequest.skuCode())
                 .name(productRequest.name())
                 .description(productRequest.description())
                 .price(productRequest.price())
@@ -25,7 +26,7 @@ public class ProductService {
         productRepository.save(product);
         log.info("Product {} created sucessfully", product.getName());
 
-        return new ProductResponse(product.getId(), product.getName(), product.getDescription(), product.getPrice());
+        return new ProductResponse(product.getId(), product.getSkuCode(), product.getName(), product.getDescription(), product.getPrice());
     }
 
     public List<Product> getAllProducts() {
